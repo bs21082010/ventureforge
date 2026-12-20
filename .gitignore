@@ -7,10 +7,10 @@ node_modules/
 .next/
 out/
 
-# env files
+# env files (never commit secrets)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # database
 prisma/dev.db
@@ -30,5 +30,3 @@ next-env.d.ts
 # IDE
 .vscode/
 .idea/
-
-.vercel

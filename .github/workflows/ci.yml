@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate JSON configs
+        run: |
+          node -e "
+            const fs = require('fs');
+            ['package.json', 'vercel.json', 'tsconfig.json', 'tenants/acme.json', 'tenants/msme.json', 'tenants/mumbai-uni.json', 'tenants/springfield.json'].forEach(f => JSON.parse(fs.readFileSync(f, 'utf8')));
+            console.log('JSON configs OK');
+          "
